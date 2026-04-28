@@ -11,6 +11,7 @@
  */
 export function getFirst(array) {
   // TODO
+  return array[0];
 }
 
 /**
@@ -26,6 +27,7 @@ export function getFirst(array) {
  */
 export function getLast(array) {
   // TODO
+  return array[-1];
 }
 
 /**
@@ -43,6 +45,10 @@ export function getLast(array) {
  */
 export function getFirstLast(array) {
   // TODO
+  if (array.length === 0) return [];
+  if (array.length === 1) return array;
+
+  return [array[0], array[array.length - 1]];
 }
 
 /**
@@ -60,6 +66,9 @@ export function getFirstLast(array) {
  */
 export function sharesFirstLetter(str1, str2) {
   // TODO
+  if (str1.length === 0 || str2.length === 0) return false;
+
+  return str1[0] === str2[0];
 }
 
 /**
@@ -75,6 +84,7 @@ export function sharesFirstLetter(str1, str2) {
  */
 export function quintuple(numbers) {
   // TODO
+  return numbers.map((num) => num * 5);
 }
 
 /**
@@ -96,6 +106,7 @@ export function quintuple(numbers) {
  */
 export function pluralize(words) {
   // TODO
+  return words.map((word) => (word.endsWith("s") ? word + "es" : word + "s"));
 }
 
 /**
@@ -113,6 +124,7 @@ export function pluralize(words) {
  */
 export function countAttendance(attendance) {
   // TODO
+  return attendance.filter((status) => status).length;
 }
 
 /**
@@ -129,6 +141,17 @@ export function countAttendance(attendance) {
  */
 export function getLongestWord(sentence) {
   // TODO
+  if (sentence.length === 0) return null;
+
+  let longest = sentence[0];
+
+  for (let i = 1; sentence.length; i++) {
+    if (sentence[i].length > longest.length) {
+      longest = sentence[i];
+    }
+  }
+
+  return longest;
 }
 
 /**
@@ -146,6 +169,10 @@ export function getLongestWord(sentence) {
  */
 export function findSong(playlist, song) {
   // TODO
+  for (let i = 0; i < playlist.length; i++) {
+    if (playlist[i] === song) return i;
+  }
+  return -1;
 }
 
 /**
@@ -163,4 +190,12 @@ export function findSong(playlist, song) {
  */
 export function findSpy(map) {
   // TODO
+  for (let x = 0; x < map.length; x++) {
+    for (let y = 0; y < map[x].length; y++) {
+      if (map[x][y] === "spy") {
+        return [x, y];
+      }
+    }
+  }
+  return null;
 }
